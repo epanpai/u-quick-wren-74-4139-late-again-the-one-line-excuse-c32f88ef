@@ -31,6 +31,11 @@ def main() -> None:
         raise SystemExit("entry must stay a single line")
     if text.count(".") != 1 or not text.endswith("."):
         raise SystemExit("entry must be one sentence")
+    # The judge brief asks for one short sentence that lands fast; keep
+    # a word ceiling as well as the character gate so a future edit
+    # cannot turn the line into a run-on that reads slowly.
+    if len(text.split()) > 25:
+        raise SystemExit("entry must stay under 26 words")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
